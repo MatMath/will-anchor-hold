@@ -8,6 +8,9 @@ off the seabed), the stern-line tensions, the boat's equilibrium position (sidew
 heading change), how the load splits between chain and lines, and safety margins against MBL and
 estimated anchor holding.
 
+## Note: 
+All model seems to match doccumenttation but from experience it does not match live observation. 
+
 ## Screenshots
 
 All in dark mode, with the wind in the amber zone (chain fully lifted in gusts, not yet at the mean wind).
