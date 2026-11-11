@@ -33,18 +33,23 @@ export function projectedArea(w: Windage, angleDeg: number): number {
 }
 
 /**
- * Drag-area product Cd·A at angle θ: each face carries its own coefficient,
- *   CdA(θ) = Cd_side·A_side·|sin θ| + Cd_front·A_front·|cos θ|
+ * Drag-area product Cd·A at angle θ, for the force straight downwind:
+ *   CdA(θ) = Cd_side·A_side·sin²θ + Cd_front·A_front·cos²θ
+ * Each face is loaded by the wind component normal to it (pressure ∝ (V·sin θ)² on the side,
+ * (V·cos θ)² on the front), so the side only counts fully when the wind is on the beam.
+ * A blend on |sin θ| / |cos θ| (the projected areas at full Cd) overstates oblique loads: it gives 2.4×
+ * the head-on load at 30° where load cells show 1.3–1.6× (Practical Sailor, "Yawing and anchor holding");
+ * this form gives 1.5× at 30° and 2.6× at 60° (measured 2–3×). See docs/validation.md.
  */
 export function dragArea(w: Windage, angleDeg: number): number {
   const t = angleDeg * DEG;
-  return w.cdSide * w.sideArea * Math.abs(Math.sin(t)) + w.cdFront * w.frontArea * Math.abs(Math.cos(t));
+  return w.cdSide * w.sideArea * Math.sin(t) ** 2 + w.cdFront * w.frontArea * Math.cos(t) ** 2;
 }
 
 /** Dynamic pressure q = ½·ρ·V², Pa. */
 export const dynamicPressure = (speedMs: number, rho = RHO_AIR): number => 0.5 * rho * speedMs * speedMs;
 
-/** F = ½·ρair·Cd·A·V² with Cd and A interpolated for the apparent wind angle. */
+/** F = ½·ρair·CdA(θ)·V²; `area` is the projected area and `cd` the effective coefficient CdA / area. */
 export function windLoad(w: Windage, speedMs: number, angleDeg: number, rho = RHO_AIR): WindLoad {
   const area = projectedArea(w, angleDeg);
   const cdA = dragArea(w, angleDeg);

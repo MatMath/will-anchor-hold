@@ -15,7 +15,9 @@ uplift curve is the yacht-derived one in section 3.
 | DIN 766 chain MBL | Was 2.5–5.5% too high (unsafe side). **Fixed:** the app now uses the published table |
 | Anchor holding vs uplift angle | Was far harsher than any published source. **Fixed:** yacht-derived curve, see section 3 |
 | Yacht example (Peter Smith, 12 mm × 48 m in 8 m) | Qualitatively **consistent** |
-| Waves and fishtailing (section 5) | Fishtail ±60° = 3.0× (Practical Sailor 2–3×); snatch 3.7 kN at 5.5:1, 6.5 kN at 4:1 (measured 4.0 / 6.7 kN) |
+| Wind force at an angle (section 5) | Was 2.3× the head-on load at ±30° (measured 1.3–1.6×). **Fixed:** sin²/cos² blend gives 1.48× at ±30°, 2.46× at ±60° (measured 2–3×) |
+| Bow lift in beam seas (section 5) | Roll was counted as bow motion. **Fixed:** only heave lifts the bow in a beam sea |
+| Rode loads at anchor (section 5) | 2.3 kN at 7.5:1 and 10:1 in 30 kn (measured: "generally below 700 lb" = 3.1 kN). Short-scope snatch peaks are **not reproduced** |
 | Rocna KB "Scope vs catenary" depth chart, simulations and wind loads | **Reproduced**: 7.51:1 vs 7.5:1 at 7 ft; 16 m wind loads −6% beam-on (section 4) |
 
 ## 1. Catenary — two independent checks
@@ -111,8 +113,8 @@ curve was a conservative rule of thumb and **was not supported by the sources fo
 
 **Fixed:** the app now uses the yacht-derived curve: no loss up to 3°, then −3.15% per degree, with a
 floor at 10%. It sits between the offshore standard and the old curve, and
-the yacht tests support it. For the worked example (7.6° uplift) the holding factor went from 0.62 to
-0.86, so the anchor ratio dropped from 151% to 110% — still red.
+the yacht tests support it. For the worked example (7.5° uplift) the holding factor went from 0.62 to
+0.86, so the anchor ratio dropped from about 150% to 107% — still red.
 
 
 ## 4. Rocna Knowledge Base: "Scope vs catenary"
@@ -151,9 +153,9 @@ doubled in order to halve the angle": 5:1 → 11.5°, 10:1 → 5.7°.
 
 **Wind loads.** The article's loads scale exactly with V² (2 000 / 320 = (50/20)²). With the app's
 windage estimator and beam-on wind, a 16 m monohull gives 302 daN at 20 kn and 1 884 daN at 50 kn
-(article: 320 and 2 000, −6%). A 10 m boat at 40 kn gives 600 daN beam-on and 524 daN with the wind
-30° off the bow (article: 500 daN). The article's figures therefore correspond to a boat yawing well
-off the wind, not lying head to wind (head-on the app gives about a third of that).
+(article: 320 and 2 000, −6%). A 10 m boat at 40 kn gives 600 daN beam-on, 346 daN with the wind
+30° off the bow and 260 daN head-on (article: 500 daN). The article's figures therefore correspond to a boat
+nearly beam-on to the wind, or to a load that already includes dynamics, not to a boat lying head to wind.
 
 Both the app and the article are static; neither includes snatch loads.
 
@@ -170,45 +172,67 @@ status chips and the "Peak loads" rows then show the worst of static, fishtail a
 | Wave height and period | User sets Hs; period defaults to Tp = 3.6·√Hs (steep young wind sea, steepness ≈ 1/20) | Steep end of the DNV-RP-C205 Tp range 3.6–5·√Hs (as implemented in SINTEF SIMA) |
 | Largest wave | Peaks use H = 1.86·Hs, the largest of about 1 000 waves | Rayleigh wave-height distribution |
 | Mean wave drift force | F = ρ·g·Hs²·W·Kr²/16 along the wind, W = waterline length beam-on / beam head-on, Kr² = 1 − e^(−2kd) with d the canoe-body draft | Full reflection ½ρgA² per metre (WikiWaves, *Wave drift forces*); A² → Hs²/8 in irregular seas; deep-water power transmission past a barrier of draft d |
-| Bow motion | Rigid hull fitted to the wave over its length along the wave: heave a·sin u/u, pitch a·3(sin u − u cos u)/u², u = k·L/2 | Derived; → a for long waves, pure pitch (bow ±0.95a) when λ = L, → 0 for short waves |
+| Wind at an angle | CdA(θ) = Cd_side·A_side·sin²θ + Cd_front·A_front·cos²θ, force straight downwind | Each face loaded by the wind component normal to it; fits the Practical Sailor yaw measurements below |
+| Bow motion | Rigid hull fitted to the wave over its length along the wave: heave a·sin u/u, tilt a·3(sin u − u cos u)/u², u = k·L/2. The tilt lifts the bow in proportion to how far the bow is along the wave: fully in a head sea (pitch), not at all in a beam sea (roll) | Derived; → a for long waves, pure pitch (bow ±0.95a) when λ = L head-on, → 0 for short waves |
 | Bow held down by the chain | Buoyancy stiffness at the bow ρ·g·A_wp/5 (heave ρgA and pitch ρgA/4 in series) against the chain's extra vertical pull | Derived from waterplane area |
 | Surge in waves | Time simulation (RK4, 24 wave periods): boat mass + added mass driven by the water, linear damping (ζ = 0.15) on its motion relative to the water, against the full non-linear mooring force | Captures the snatch when slack chain comes tight; a test checks it matches linear spring–mass theory for tiny waves |
 | Fishtailing | Swinging at anchor only: boat held at ±A° off head-to-wind and re-solved; the worse side is kept | Practical Sailor: the boat "sees" the wind in profile at the end of each swing |
 
 ### Fishtailing vs Practical Sailor
 
-Practical Sailor (*Yawing and anchor holding*, load cell on the rode): 60° of yaw (±30°) raised rode
-tension 30–60%; 120° (±60°) by 100–200%; 140° at the bow up to 240%.
+Practical Sailor (*Yawing and anchor holding*, load cell on the rode, trimaran test boat): 60° of yaw (±30°)
+raised rode tension 30–60%; 120° (±60°) by 100–200%; yaw under 30° in total "typically has no significant
+effect".
 
-| Swing | App (12.8 m monohull, 30 kn, chain tension ÷ head-to-wind) | Practical Sailor (trimaran test boat) |
-|---|---|---|
-| ±15° | 1.71 × | — |
-| ±30° | 2.30 × | 1.3–1.6 × |
-| ±60° | 3.02 × | 2–3 × |
+| Swing | App (12.8 m monohull, 30 kn, chain tension ÷ head-to-wind) | Old |sin θ| blend | Practical Sailor |
+|---|---|---|---|
+| ±15° | 1.13 × | 1.71 × | no significant effect |
+| ±25° | 1.35 × | 2.12 × | — |
+| ±30° | 1.48 × | 2.30 × | 1.3–1.6 × |
+| ±60° | 2.46 × | 3.02 × | 2–3 × |
 
-The app is in range at large yaw and **conservative at moderate yaw**: it holds the boat at the end of the
-swing in a steady wind, and a monohull's side area is a larger multiple of its frontal area than a
-trimaran's. The default swing is ±25°.
+The app used to blend the side and frontal drag-areas on |sin θ| and |cos θ| (projected areas at full Cd),
+which overstated every oblique load: fishtailing, and Med-mooring with the wind 30–60° off the bow.
+**Fixed (November 2026):** CdA(θ) = Cd_side·A_side·sin²θ + Cd_front·A_front·cos²θ. Head-on and beam-on loads
+are unchanged. The force is still drag only, straight downwind; side force and yaw moment are not modelled
+(see missing-features.md, item 8). The default swing is ±25°.
 
-### Snatch loads vs Practical Sailor measurements
+### Rode loads vs Practical Sailor measurements
 
-Practical Sailor (*Anchor testing and rode loads*): a 45 ft monohull on 5/16″ chain, no snubber, 30 kn:
-maximum snatch about 900 lb (4.0 kN); at shorter scope "severe", about 1 500 lb (6.7 kN); peaks fell with
-scope and had "almost disappeared" at 10:1. The peaks came from the boat veering about plus the waves.
-App, 12.8 m boat swinging at anchor, 30 kn, ±25° fishtail, small chop Hs 0.2 m, largest wave:
+Practical Sailor (*Anchor testing and rode loads*): a 38 ft, 6-ton catamaran on all chain, no snubber, in
+flat water with a sea breeze building to 30 kn (masthead), at scopes from just under 3:1 to 10:1. Loads
+"generally stayed below 700 pounds" (3.1 kN) at 7:1 or more; under 3:1 the snatch peaks reached 1 125 lb
+(5.0 kN) at 18 kn and 1 400 lb (6.2 kN) at 23 kn; at 10:1 they had "almost disappeared".
+App, 12.8 m monohull swinging at anchor, 30 kn, ±25° fishtail, small chop Hs 0.2 m, largest wave:
 
-| Scope | 4.1:1 | 5.5:1 | 7.5:1 | 10:1 |
-|---|---|---|---|---|
-| Chain peak | **6.5 kN** | **3.7 kN** | 3.5 kN | 3.5 kN (= fishtail alone: no snatch) |
+| Scope | 3:1 | 4.1:1 | 5.5:1 | 7.5:1 | 10:1 |
+|---|---|---|---|---|---|
+| Chain peak | 3.2 kN | 2.4 kN | 2.3 kN | **2.3 kN** | **2.3 kN** (= fishtail alone: no snatch) |
 
-Both the magnitudes and the trend with scope match. These figures are regression tests in
-`src/physics/waves.test.ts`.
+At long scope the app agrees with the measurement (below 3.1 kN). **At short scope it does not**: the
+measured peaks come from the boat sailing about at anchor and being brought up short, and the quasi-static
+fishtail has no such momentum (missing-features.md, item 6). Treat short-scope results at anchor as a
+lower bound. An earlier version of this section compared against 4.0 / 6.7 kN for "a 45 ft monohull"; those
+figures could not be found in the article, and the apparent match came from the overstated oblique wind
+force. The long-scope figures are regression tests in `src/physics/waves.test.ts`.
 
-In bigger waves loads rise steeply when the chain is close to straight: Med-moored beam-on in the worked
-example, Hs 0.5 m takes the chain peak from 8.9 to 29 kN. Alain Fraysse remarks that wave-induced loads
-"could easily be 10 times" the wind-induced ones; owners with load cells report all-chain shock loads
-"sometimes exceeding 10× the average". A nylon snubber cuts the app's wave peaks by more than half
-(tested).
+### Bow lift in beam seas
+
+The rigid-hull fit gives a heave and a tilt along the wave direction. Beam-on, that tilt is roll, and a bow
+roller on the centreline does not move with roll. The app used to add it to the bow motion anyway.
+**Fixed (November 2026):** the tilt is scaled by the bow's distance along the wave. Worked example,
+Med-moored beam-on at 30 kn, chain peak with the largest wave:
+
+| Hs | Static chain | Peak, before | Peak, now |
+|---|---|---|---|
+| 0.2 m | 7.7 kN | 11.1 kN | 8.4 kN |
+| 0.3 m | 8.0 kN | 18.6 kN | 11.0 kN |
+| 0.5 m | 8.7 kN | 28.8 kN | 20.1 kN |
+
+Loads still rise steeply in bigger waves because the chain is close to straight and the anchor is modelled
+as fixed. Alain Fraysse remarks that wave-induced loads "could easily be 10 times" the wind-induced ones;
+owners with load cells report all-chain shock loads "sometimes exceeding 10× the average". A nylon snubber
+cuts the app's wave peaks by more than half (tested).
 
 ### Gust animation
 
@@ -220,7 +244,9 @@ both its peak is within the range of the analysed peak.
 
 ### Limits
 
-Quasi-static fishtail (no yaw dynamics or momentum); one degree of freedom for wave surge; bow motion from
+Quasi-static fishtail (no yaw dynamics or momentum, so no short-scope snatch from sailing at anchor); the
+largest wave is assumed to arrive at the gust peak on the fishtail extreme (a stack of worst cases); wind
+taken as uniform with height (the hull sees less than the 10 m or masthead wind); one degree of freedom for wave surge; bow motion from
 a rigid hull fit (no pitch/heave resonance); no chain drag or seabed friction damping; anchor modelled as
 fixed (in reality it drags once the load exceeds its holding). Treat wave peaks as indicative.
 

@@ -44,10 +44,19 @@ describe('wind', () => {
     expect(windLoad(W, 10, 0).cd).toBeCloseTo(0.8, 9);
   });
 
-  it('interpolates as a box at 45°', () => {
+  it('oblique wind: each face loaded by the wind component normal to it (sin², cos²)', () => {
     const s = Math.SQRT1_2;
     expect(projectedArea(W, 45)).toBeCloseTo(30 * s + 12 * s, 9);
-    expect(dragArea(W, 45)).toBeCloseTo(30 * s + 9.6 * s, 9);
+    expect(dragArea(W, 45)).toBeCloseTo((30 + 9.6) / 2, 9);
+    // Practical Sailor load cell: ±30° of yaw raises the load 1.3–1.6×, ±60° 2–3×, small yaw hardly at all.
+    const ratio = (deg: number): number => dragArea(W, deg) / dragArea(W, 0);
+    expect(ratio(10)).toBeLessThan(1.1);
+    expect(ratio(30)).toBeGreaterThan(1.3);
+    expect(ratio(30)).toBeLessThan(1.6);
+    expect(ratio(60)).toBeGreaterThan(2);
+    expect(ratio(60)).toBeLessThan(3);
+    expect(dragArea(W, 30)).toBeCloseTo(dragArea(W, -30), 9);
+    expect(dragArea(W, 30)).toBeCloseTo(dragArea(W, 150), 9);
   });
 
   it('is symmetric port/starboard', () => {

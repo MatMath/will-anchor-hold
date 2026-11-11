@@ -260,7 +260,7 @@ const notesHtml = (): string => `
   <h2>Assumptions &amp; limits</h2>
   <ul>
     <li><strong>Quasi-static</strong>: forces are balanced at each wind speed; no inertia, no waves, no dynamic yawing (sheering). The boat's steady heading change <em>is</em> solved: sideways shift, fore-aft shift and rotation (3 degrees of freedom).</li>
-    <li><strong>Wind</strong>: F = ½·ρ·Cd·A·V² with ρ = 1.225 kg/m³, applied at one centre of effort, acting straight downwind (no lift). Area and Cd blend as A·|sin θ| + A·|cos θ| with the apparent angle. Uniform wind, no height gradient.</li>
+    <li><strong>Wind</strong>: F = ½·ρ·Cd·A·V² with ρ = 1.225 kg/m³, applied at one centre of effort, acting straight downwind (no lift). The side and frontal drag-areas blend as Cd·A_side·sin²θ + Cd·A_front·cos²θ with the apparent angle. Uniform wind, no height gradient.</li>
     <li><strong>No current</strong> and no hull resistance: in steady state only the chain and the lines hold the boat.</li>
     <li><strong>Waves</strong> (optional) come from the wind: a mean drift force plus a surge simulation of the boat riding the largest wave (1.86 × Hs), with the bow lifted against buoyancy. <strong>Fishtailing</strong> (swinging at anchor only) holds the boat ±A° off the wind. Both are simplified and indicative — see the validation notes.</li>
     <li><strong>Chain</strong>: elastic catenary (Irvine) on a flat, frictionless seabed, submerged weight throughout (the bit above water is slightly heavier). The anchor is a fixed point.</li>

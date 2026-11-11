@@ -110,7 +110,7 @@ probably overstated.
 
 ## 8. Wind force coefficients by angle — Medium, M
 
-Wind force = drag only, straight downwind, with area and Cd blended as A·|sin θ| + A·|cos θ|. Real hulls
+Wind force = drag only, straight downwind, with the drag-areas blended as CdA_side·sin²θ + CdA_front·cos²θ. Real hulls
 and rigs also make side force (lift) and a yaw moment that moves with angle, and the centre of effort
 shifts with the wind angle.
 

@@ -29,10 +29,11 @@ Beam-on: F = q · Cd · A = 145.9 × 1.0 × 30 = **4 377 N ≈ 4.38 kN**
 
 Gust: speed × 1.4 = 42 kn, so the force is × 1.4² = 1.96 → **8 578 N**.
 
-The solver finds that the boat turns 4.4° bow-to-port, so the wind arrives at 94.4° off the bow, not 90°.
-At angle θ the drag-area is CdA = 1.0·30·|sin θ| + 0.8·12·|cos θ|:
+The solver finds that the boat turns 4.3° bow-to-port, so the wind arrives at 94.3° off the bow, not 90°.
+At angle θ each face is loaded by the wind component normal to it, so the drag-area is
+CdA = 1.0·30·sin²θ + 0.8·12·cos²θ:
 
-CdA(94.4°) = 30 × 0.99705 + 9.6 × 0.07672 = 29.912 + 0.737 = **30.65 m²** → F = 145.9 × 30.65 = **4 471 N**
+CdA(94.3°) = 30 × 0.99429 + 9.6 × 0.00571 = 29.829 + 0.055 = **29.88 m²** → F = 145.9 × 29.88 = **4 360 N**
 
 > **Drag coefficient — is 1.0 / 0.8 right?** Yes, roughly. The reason head-on loads are much lower is mainly the **area**
 > (12 m² vs 30 m²), not Cd. A yacht's bow is not very streamlined once you add the mast, rigging, furled
@@ -76,57 +77,57 @@ Load–strain table for nylon 3-strand: (load/MBL → strain) 10% → 5%, 20% �
 
 ## 5. Equilibrium at 30 kn on the beam (sustained)
 
-The solver returns the boat pose: midships at (12.171, 3.420) m, heading +4.40°.
+The solver returns the boat pose: midships at (12.169, 3.400) m, heading +4.33°.
 You can check that every force below follows from that pose, and that they balance.
 
-**Chain.** Bow roller at (18.851, 3.934); anchor at (58, 0).
-Horizontal distance = √(39.149² + 3.934²) = **39.35 m**. The catenary gives H = **7 289 N**, which is above
+**Chain.** Bow roller at (18.850, 3.906); anchor at (58, 0).
+Horizontal distance = √(39.150² + 3.906²) = **39.34 m**. The catenary gives H = **7 130 N**, which is above
 the 2 032 N lift threshold, so the chain is fully off the seabed:
 
-- V at roller = 1 737.2 N, V at anchor = 969.8 N. The difference 767.4 N = w·L = 19.18 × 40 ✓
-- Bow tension = √(7289² + 1737.2²) = **7 493 N** (15% of chain MBL, green)
-- Uplift angle at the anchor = atan(969.8 / 7289) = **7.6°**
+- V at roller = 1 707.8 N, V at anchor = 940.4 N. The difference 767.4 N = w·L = 19.18 × 40 ✓
+- Bow tension = √(7130² + 1707.8²) = **7 331 N** (15% of chain MBL, green)
+- Uplift angle at the anchor = atan(940.4 / 7130) = **7.5°**
 
-Chain force on the boat = 7289 × (39.149, −3.934) / 39.35 = **(+7 252, −729) N**
+Chain force on the boat = 7130 × (39.150, −3.906) / 39.34 = **(+7 095, −708) N**
 
-**Port line.** Cleat (5.960, 4.627) → ring (0, +2): horizontal 6.513 m, height drop 0.7 m → length 6.551 m.
-Strain = 6.551 / 6.455 − 1 = 1.48% → load 2.97% of 34.15 kN = **1 014 N**. Force on the boat **(−922, −406) N**.
+**Port line.** Cleat (5.960, 4.615) → ring (0, +2): horizontal 6.508 m, height drop 0.7 m → length 6.546 m.
+Strain = 6.546 / 6.455 − 1 = 1.40% → load 2.81% of 34.15 kN = **959 N**. Force on the boat **(−873, −383) N**.
 
-**Starboard line.** Cleat (6.218, 1.277) → ring (0, −2): horizontal 7.029 m → length 7.063 m.
-Strain = 9.42% → between 20% (9%) and 30% (13%): 20% + (9.42 − 9)/(13 − 9) × 10% = 21.1% → **7 191 N**
-(green, under the 30% amber limit). Force on the boat **(−6 330, −3 336) N**.
+**Starboard line.** Cleat (6.213, 1.265) → ring (0, −2): horizontal 7.018 m → length 7.053 m.
+Strain = 9.27% → between 20% (9%) and 30% (13%): 20% + (9.27 − 9)/(13 − 9) × 10% = 20.7% → **7 063 N**
+(green, under the 30% amber limit). Force on the boat **(−6 221, −3 269) N**.
 
 **Check the balance** (moments about midships, M = rx·Fy − ry·Fx):
 
 | Force | Lever arm r (m) | F (N) | M (N·m) |
 |---|---|---|---|
-| Wind at CE | (−0.299, −0.023) | (0, +4 471.2) | −1 337.4 |
-| Chain at roller | (+6.680, +0.514) | (+7 252.1, −728.7) | −8 595.3 |
-| Port line | (−6.211, +1.207) | (−922.1, −406.4) | +3 637.4 |
-| Starboard line | (−5.953, −2.143) | (−6 330.0, −3 336.1) | +6 295.2 |
+| Wind at CE | (−0.299, −0.023) | (0, +4 359.7) | −1 304.2 |
+| Chain at roller | (+6.681, +0.506) | (+7 094.5, −707.8) | −8 316.9 |
+| Port line | (−6.209, +1.215) | (−873.1, −383.1) | +3 439.4 |
+| Starboard line | (−5.956, −2.136) | (−6 221.4, −3 268.8) | +6 181.6 |
 | **Sum** | | **(0.0, 0.0)** | **0.0** |
 
-**Load split.** Of the 4.47 kN sideways push, the chain takes 729 N (**16%**) and the stern lines take
-3 742 N (**84%**). But the chain **tension** is 7.5 kN, **1.7 × the wind force**. Both chain and lines
+**Load split.** Of the 4.36 kN sideways push, the chain takes 708 N (**16%**) and the stern lines take
+3 652 N (**84%**). But the chain **tension** is 7.3 kN, **1.7 × the wind force**. Both chain and lines
 pull almost fore-and-aft. To resist a sideways force they must swing to an angle, and the fore-aft tensions
 grow until the two ends' sideways components carry the load.
 
-**Drift.** Midships moves 3.42 m to port, the bow 3.93 m and the stern 2.95 m. The boat turns 4.4° and moves
+**Drift.** Midships moves 3.40 m to port, the bow 3.91 m and the stern 2.94 m. The boat turns 4.3° and moves
 0.39 m towards the quay.
 
-**Anchor.** Holding when pulled flat ≈ 20 kg × 40 = 800 kgf = 7.85 kN. With a 7.6° uplift the holding drops:
-no loss up to 3°, then 3.15% per degree, so 1 − 0.0315 × (7.58 − 3) = 0.856 → **6.71 kN**. The load at the
-anchor is 7.35 kN = **110% of the estimated holding → red: the anchor is likely to drag**. The fix: more chain, which lowers the uplift, or a heavier/better anchor.
+**Anchor.** Holding when pulled flat ≈ 20 kg × 40 = 800 kgf = 7.85 kN. With a 7.5° uplift the holding drops:
+no loss up to 3°, then 3.15% per degree, so 1 − 0.0315 × (7.51 − 3) = 0.858 → **6.73 kN**. The load at the
+anchor is 7.19 kN = **107% of the estimated holding → red: the anchor is likely to drag**. The fix: more chain, which lowers the uplift, or a heavier/better anchor.
 
 ## 6. Gust (42 kn)
 
-Wind 8.83 kN (including the 6.2° yaw); chain 13.3 kN (27% of MBL); starboard line 11.8 kN (34% of effective MBL → amber);
-side shift 4.0 m. Uplift at the anchor 8.9° → holding × 0.815 = 6.40 kN against 13.1 kN at the anchor (206%, red).
+Wind 8.51 kN (including the 6.1° yaw); chain 12.9 kN (26% of MBL); starboard line 11.4 kN (33% of effective MBL → amber);
+side shift 4.0 m. Uplift at the anchor 8.8° → holding × 0.817 = 6.41 kN against 12.8 kN at the anchor (199%, red).
 
 ## 7. Snatch load (indicative)
 
-Mooring stiffness along the wind at the sustained equilibrium: k ≈ 5.6 kN/m. Effective mass with sideways
+Mooring stiffness along the wind at the sustained equilibrium: k ≈ 5.5 kN/m. Effective mass with sideways
 added mass ≈ 10 500 × 1.99 = 20 900 kg. A 0.5 m/s sideways surge brought to a stop adds about
-ΔF = v·√(m·k) = 0.5 × √(20 900 × 5 593) ≈ **5.4 kN** on top of the static load.
+ΔF = v·√(m·k) = 0.5 × √(20 900 × 5 504) ≈ **5.4 kN** on top of the static load.
 A sudden gust (step load) on an undamped spring can overshoot to **2 ×** the gust increment.
 A nylon snubber, or longer nylon stern lines, lowers k and so lowers ΔF.

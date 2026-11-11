@@ -134,13 +134,13 @@ describe('scenario + sweep', () => {
   it('worked example regression (see docs/worked-example.md)', () => {
     const r = runScenario(WORKED_EXAMPLE);
     const s = r.sustained;
-    expect(s.eq.wind.force / 1000).toBeCloseTo(4.47, 1);
-    expect(s.chain.tension / 1000).toBeCloseTo(7.5, 0);
+    expect(s.eq.wind.force / 1000).toBeCloseTo(4.36, 2);
+    expect(s.chain.tension / 1000).toBeCloseTo(7.33, 1);
     expect(s.drift.dy).toBeCloseTo(3.4, 0);
     expect(s.anchor.pull).toBe('upward');
     expect(s.chain.mbl).toBe(49000); // DIN 766 table, 10 mm
     expect(s.anchor.upliftFactor).toBeCloseTo(1 - 0.0315 * (s.anchor.upliftDeg - 3), 9);
-    expect(s.anchor.ratio).toBeCloseTo(1.1, 1);
+    expect(s.anchor.ratio).toBeCloseTo(1.07, 2);
   });
 });
 

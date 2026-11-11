@@ -61,6 +61,10 @@ describe('wave basics', () => {
     expect(pitch.heave).toBeCloseTo(0, 9);
     expect(pitch.bowVertical).toBeCloseTo(3 / Math.PI, 9);
     expect(rigidHullResponse(20, 12).bowVertical).toBeLessThan(0.05);
+    // Beam sea: the tilt is roll, which does not lift a bow roller on the centreline — heave only.
+    const beam = rigidHullResponse(1, 3.6, 0);
+    expect(beam.bowVertical).toBeCloseTo(beam.heave, 12);
+    expect(rigidHullResponse(1, 3.6, 1).bowVertical).toBeGreaterThan(beam.heave);
   });
 
   it('a soft mooring lets the boat follow the water; a stiff one holds it (inertia force only)', () => {
@@ -120,7 +124,7 @@ describe('fishtailing', () => {
     expect(p.rode.tensionTop).toBeCloseTo(s.rode.tensionTop, 3);
   });
 
-  it('load grows with the swing; ±60° gives 2–3.5× (Practical Sailor: 120° of yaw → 2–3×)', () => {
+  it('load grows with the swing: ±30° gives 1.3–1.6×, ±60° 2–3× (Practical Sailor load cell)', () => {
     const ratio = (amp: number): number => {
       const r = runScenario({ ...swing, fishtail: { amplitudeDeg: amp, periodS: 30 } });
       return r.sustained.fishtail!.chain.tension / r.sustained.chain.tension;
@@ -129,34 +133,33 @@ describe('fishtailing', () => {
     const r30 = ratio(30);
     const r60 = ratio(60);
     expect(r15).toBeGreaterThan(1);
-    expect(r30).toBeGreaterThan(r15);
-    expect(r60).toBeGreaterThan(r30);
+    expect(r15).toBeLessThan(1.25); // small yaw: "no significant effect"
+    expect(r30).toBeGreaterThan(1.3);
+    expect(r30).toBeLessThan(1.6);
     expect(r60).toBeGreaterThan(2);
-    expect(r60).toBeLessThan(3.5);
+    expect(r60).toBeLessThan(3);
   });
 });
 
-describe('validation against Practical Sailor anchor-load measurements', () => {
-  // 45 ft monohull, all chain, no snubber, 30 kn: max snatch ~900 lbf (4.0 kN); "severe" ~1500 lbf
-  // (6.7 kN) at short scope; snatch loads "almost disappeared" at 10:1. Model: 12.8 m, ±25° fishtail,
-  // small chop (Hs 0.2 m), largest wave.
+describe('validation against Practical Sailor rode-load measurements', () => {
+  // "Anchor testing and rode loads": 38 ft, 6 t catamaran, all chain, no snubber, flat water, sea breeze
+  // to 30 kn at the masthead. Loads "generally stayed below 700 pounds" (3.1 kN) at 7:1 scope or more;
+  // snatch peaks grew as the scope shortened. Model: 12.8 m monohull, ±25° fishtail, small chop (Hs 0.2 m).
+  // The measured short-scope peaks (5–6 kN under 3:1 at only 18–23 kn) come from the boat sailing about
+  // and being brought up short; the quasi-static fishtail has no such momentum and does NOT reproduce them.
   const at = (scope: number): number =>
     runScenario({ ...swing, chain: { ...WORKED_EXAMPLE.chain, length: scope * 7.3 }, waves: waves(0.2), fishtail: { amplitudeDeg: 25, periodS: 30 } }).sustained.peak.chain.tension;
 
-  it('moderate scope (5.5:1): peak ≈ 4 kN', () => {
-    const p = at(5.5);
-    expect(p).toBeGreaterThan(2.5e3);
-    expect(p).toBeLessThan(6e3);
+  it('long scope (7.5:1 and 10:1), 30 kn: peak below 700 lbf (3.1 kN)', () => {
+    for (const scope of [7.5, 10]) {
+      expect(at(scope)).toBeGreaterThan(1.5e3);
+      expect(at(scope)).toBeLessThan(3.1e3);
+    }
   });
 
-  it('short scope (4:1): severe, ≈ 6.7 kN', () => {
-    const p = at(4.1);
-    expect(p).toBeGreaterThan(5e3);
-    expect(p).toBeLessThan(9e3);
-  });
-
-  it('snatch fades as scope grows: 10:1 well below 4:1', () => {
-    expect(at(10)).toBeLessThan(0.7 * at(4.1));
+  it('peaks grow as the scope shortens', () => {
+    expect(at(3)).toBeGreaterThan(1.2 * at(10));
+    expect(at(4.1)).toBeGreaterThan(at(10));
   });
 });
 
@@ -192,7 +195,8 @@ describe('gust animation', () => {
     }
     expect(maxYaw).toBeCloseTo(25, 0);
     const peak = runScenario(inp).gust.peak.chain.tension;
-    expect(maxChain / peak).toBeGreaterThan(0.6);
+    // The analysed peak puts the largest wave on the fishtail extreme at the gust; in the animation they rarely coincide.
+    expect(maxChain / peak).toBeGreaterThan(0.4);
     expect(maxChain / peak).toBeLessThan(1.6);
   });
 });

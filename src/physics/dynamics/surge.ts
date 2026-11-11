@@ -1,6 +1,6 @@
 import { brent, type Derivative } from '../core/numeric';
 import { apparentAngle, shiftPose, toEarth, type Pose, type Vec2 } from '../core/vec';
-import { bowBuoyancyStiffness, lengthAlongWave, rigidHullResponse } from '../environment/waveLoads';
+import { bowBuoyancyStiffness, bowFractionAlongWave, lengthAlongWave, rigidHullResponse } from '../environment/waveLoads';
 import { surfaceOrbitRatio, waveNumber } from '../environment/waves';
 import { windDirectionVector } from '../environment/wind';
 import { solveRode, type RodeState } from '../mooring/catenary';
@@ -56,7 +56,8 @@ export function waveSetup(m: MooringModel, eq: Equilibrium): WaveSetup | null {
   const omega = (2 * Math.PI) / T;
   const k = waveNumber(T, w.depth);
   const betaDeg = apparentAngle(eq.windFromDeg, eq.pose.psi);
-  const hull = rigidHullResponse(k, lengthAlongWave(w.hull, (betaDeg * Math.PI) / 180));
+  const beta = (betaDeg * Math.PI) / 180;
+  const hull = rigidHullResponse(k, lengthAlongWave(w.hull, beta), bowFractionAlongWave(w.hull, beta));
   const kh = Math.max(stiffnessAlong(m, eq), 1);
   const mass = effectiveMass(m.displacement, betaDeg);
   const omegaN = Math.sqrt(kh / mass);
