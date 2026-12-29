@@ -16,6 +16,9 @@ const PRESETS: Record<string, Record<string, unknown>> = {
 
 const sleep = (ms: number): Promise<void> => new Promise((r) => setTimeout(r, ms));
 
+/** Round long decimals to 6 places: the last bits of floating-point results differ between macOS and Linux. */
+const roundDecimals = (markup: string): string => markup.replace(/-?\d+\.\d{7,}/g, (n) => String(Number(Number(n).toFixed(6))));
+
 async function boot(state: Record<string, unknown>): Promise<Record<string, string>> {
   globalThis.requestAnimationFrame ??= ((cb: FrameRequestCallback) => setTimeout(() => cb(performance.now()), 16)) as unknown as typeof requestAnimationFrame;
   globalThis.cancelAnimationFrame ??= ((id: number) => clearTimeout(id)) as unknown as typeof cancelAnimationFrame;
@@ -42,7 +45,7 @@ describe('app renders the same output (golden master)', () => {
     it(name, { timeout: 20000 }, async () => {
       const out = await boot(state);
       expect(out.status.length).toBeGreaterThan(50);
-      for (const [part, markup] of Object.entries(out)) expect(markup).toMatchSnapshot(part);
+      for (const [part, markup] of Object.entries(out)) expect(roundDecimals(markup)).toMatchSnapshot(part);
     });
   }
 });
