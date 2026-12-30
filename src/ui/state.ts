@@ -116,8 +116,7 @@ export function boatDefaults(type: BoatType, loa: number): Partial<AppState> {
     : { beam: r1(7.0 * k), freeboard: r1(1.4 * k), displacement: Math.round(11000 * k ** 3 / 100) * 100, mastHeight: r1(19 * k), rollerHeight: r1(1.0 * k), rollerOverhang: 0, cleatHeight: r1(1.1 * k) };
 }
 
-const ex = WORKED_EXAMPLE;
-
+/** Starting inputs: long, well-spread stern lines, so the first view is green in normal conditions. */
 export const DEFAULT_STATE: AppState = {
   boatType: 'monohull',
   loa: 12.8,
@@ -137,7 +136,7 @@ export const DEFAULT_STATE: AppState = {
   cdSide: 1.0,
   cdFront: 0.8,
 
-  windKn: 25,
+  windKn: 15,
   windDir: 90,
   gustFactor: 1.4,
 
@@ -170,10 +169,10 @@ export const DEFAULT_STATE: AppState = {
   lineD: 14,
   lineMblAuto: true,
   lineMbl: 40.2,
-  lineLength: ex.lines.length,
+  lineLength: 13,
   cleatInset: 0.3,
   cleatHeight: 1.2,
-  shoreSpread: 4,
+  shoreSpread: 20,
   shoreHeight: 0.5,
   crossed: false,
   singleAttach: 'centre',
@@ -270,7 +269,10 @@ export function workedExampleState(current: AppState): AppState {
     ceX: e.ceX,
     windKn: e.windKn,
     windDir: e.windFromDeg,
+    chainLength: e.chain.length,
+    anchorDistance: e.anchor.distance,
     lineLength: e.lines.length,
+    shoreSpread: e.lines.shoreSpread,
     chainMblAuto: true,
     lineMblAuto: true,
   });
