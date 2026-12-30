@@ -1,0 +1,97 @@
+/* ── Tabs & Research page ───────────────────────── */
+.tabs {
+  display: flex;
+  gap: 4px;
+  margin-right: auto;
+}
+.tabs a {
+  padding: 7px 12px;
+  border-radius: 8px;
+  color: var(--ink-2);
+  text-decoration: none;
+  font-size: 14px;
+}
+.tabs a:hover {
+  background: var(--surface-2);
+}
+.tabs a[aria-current] {
+  background: var(--info-bg);
+  color: var(--accent);
+  font-weight: 600;
+}
+.tabs a:focus-visible,
+.research a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.research {
+  display: grid;
+  gap: var(--gap);
+  max-width: 900px;
+  margin: 0 auto;
+  padding: var(--gap) 16px 24px;
+}
+.research a {
+  color: var(--accent);
+}
+.research-intro {
+  margin: 6px 0 0;
+  color: var(--ink-2);
+}
+.sources,
+.engine {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+}
+.source {
+  padding: 10px 0;
+  border-top: 1px solid var(--hairline);
+}
+.source:last-child {
+  padding-bottom: 0;
+}
+.source-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+.source-head a {
+  font-weight: 600;
+}
+.source-by {
+  font-size: 13px;
+  color: var(--muted);
+}
+.source p {
+  margin: 3px 0 0;
+}
+.use {
+  flex: none;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  background: var(--surface-2);
+  color: var(--ink-2);
+}
+.use-model {
+  background: var(--info-bg);
+  color: var(--ink);
+}
+.engine li {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 10px;
+  padding: 5px 0;
+}
+.engine span {
+  color: var(--ink-2);
+}
+.research .plain {
+  margin: 8px 0 0;
+  padding-left: 18px;
+}
+.research .plain li {
+  margin: 4px 0;
+}

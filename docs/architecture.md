@@ -54,7 +54,9 @@ the peak analysis; `analysis/animation.ts` integrates the same equation step by 
 | `app/render.ts` | Orchestrates rendering from `ctx` through the `ui/` view functions. No calculation |
 | `app/interactions.ts` | Events → state patches: form controls, buttons (`ACTIONS`), wind dial, dragging the anchor and the water depth |
 | `app/animation.ts` | Gust animation controller (start / tick / stop) |
+| `app/tabs.ts` | Calculator / Research tabs, switched by the URL hash |
 | `app/layout.ts` | Page markup, one function per block |
+| `ui/research.ts` | The Research tab: engine links and the list of sources |
 | `ui/state.ts` | `AppState` (display units), defaults, `resolve` (auto values), persistence, `toScenario` |
 | `ui/*.ts` | View functions: plan and side views (lists of drawing **layers**), results table (list of **groups**), charts, status bar, notices, controls, formatting |
 | `styles/*.css` | One file per component, imported in cascade order by `styles/index.css` |
@@ -69,6 +71,7 @@ the peak analysis; `analysis/animation.ts` integrates the same equation step by 
 | An input | Add the key to `AppState` and `DEFAULT_STATE` (`ui/state.ts`), map it in `toScenario`, and add one `num(...)`/`select(...)` line to a section in `app/layout.ts`. Binding, syncing and persistence are automatic |
 | A results row group | Write a builder in `ui/results.ts` and add it to `GROUPS` |
 | Something drawn in the plan or side view | Write a layer function and add it to `LAYERS` in `ui/planView.ts` / `ui/sideView.ts` |
+| A source on the Research tab | Add it to `TOPICS` in `ui/research.ts` and to the Sources list in `docs/validation.md` (a test checks they match) |
 | A button | Give it an `id` in the layout and an entry in `ACTIONS` (`app/interactions.ts`) |
 
 ## Tests
@@ -80,6 +83,7 @@ the peak analysis; `analysis/animation.ts` integrates the same equation step by 
 | `physics/mooring.test.ts` | Equilibrium balance, symmetry, slack moorings, swinging at anchor, rigging helpers, worked example |
 | `physics/waves.test.ts` | Wave kinematics, drift force, surge vs linear theory, fishtail and snatch vs Practical Sailor, animation |
 | `physics/core.test.ts` | Generic solver, RK4, Jacobian, geometry, force contributors |
+| `research.test.ts` | Research tab: sources match the validation notes, quoted values match the engine |
 | `app/store.test.ts` | The pure input update rules |
 | `app.test.ts` | Golden-master snapshots of the rendered app (jsdom) for five preset inputs |
 

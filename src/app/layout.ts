@@ -2,6 +2,7 @@ import workedExampleMd from '../../docs/worked-example.md?raw';
 import { ANCHOR_TYPES, BOTTOMS, CHAIN_GRADES, ROPES } from '../physics';
 import { check, num, segmented, select } from '../ui/controls';
 import { markdown } from '../ui/markdown';
+import { researchHtml } from '../ui/research';
 
 /**
  * Page structure. Each block is a small function returning its markup; controls are bound to state
@@ -11,21 +12,23 @@ import { markdown } from '../ui/markdown';
 const ropeOpts = Object.entries(ROPES).map(([k, v]) => [k, v.name] as const);
 const diaOpts = (ds: number[]): Array<readonly [number, string]> => ds.map((d) => [d, `${d} mm`] as const);
 
-/** Title bar with units and actions, and the sticky status strip. */
+/** Title bar with the tabs, units and actions. */
 const headerHtml = (): string => `
 <header class="topbar">
   <div class="brand">
     <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm0 4v13m-5-9h10M4 14c0 4 4 6 8 6s8-2 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
     <h1>Med-mooring loads</h1>
   </div>
-  <div class="top-actions">
+  <nav class="tabs" aria-label="Pages">
+    <a href="#calculator">Calculator</a>
+    <a href="#research">Research</a>
+  </nav>
+  <div class="top-actions" id="calc-actions">
     ${segmented('units', 'Force units', [['kN', 'kN'], ['kgf', 'kgf']])}
     <button type="button" class="btn" id="btn-example">Worked example</button>
     <button type="button" class="btn btn-ghost" id="btn-reset">Reset</button>
   </div>
-</header>
-
-<div class="status-strip" id="status" aria-live="polite"></div>`;
+</header>`;
 
 /** Quick controls: wind dial and speed, main sliders, waves / fishtail switches, animation. */
 const playPanelHtml = (): string => `
@@ -283,6 +286,9 @@ export function renderLayout(root: HTMLElement): void {
   root.innerHTML = `
 ${headerHtml()}
 
+<div id="view-calculator">
+<div class="status-strip" id="status" aria-live="polite"></div>
+
 <main class="layout">
   <section class="col-vis">
 ${playPanelHtml()}
@@ -306,6 +312,11 @@ ${inputsHtml()}
 </main>
 
 ${notesHtml()}
+</div>
+
+<main class="research" id="view-research" hidden>
+${researchHtml()}
+</main>
 <div class="toast" id="toast" role="status" hidden></div>
 `;
 }

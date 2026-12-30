@@ -88,8 +88,8 @@ stopper, windlass, shackles and swivels are often the weakest link, especially u
 
 Fishtailing is quasi-static: the boat is held at ±A° that the user chooses, and the period only times the
 animation. Real sheering is a self-excited oscillation: the topsides act as a sail, the keel as a foil,
-and the rode as the restoring spring. Practical Sailor's tests suggest the quasi-static model overstates
-loads at moderate yaw (±30° → 2.3× in the app vs 1.3–1.6× measured).
+and the rode as the restoring spring. The quasi-static model matches Practical Sailor's average loads
+(±30° → 1.48× in the app vs 1.3–1.6× measured) but misses the snatch peaks at short scope.
 
 - **Model**: 3-DOF time simulation (surge, sway, yaw) with wind lift and drag by angle (item 8), keel and
   hull lift and drag (low-aspect foil), added mass and yaw inertia, damping; predicts amplitude and period

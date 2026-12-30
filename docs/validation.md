@@ -230,8 +230,8 @@ Med-moored beam-on at 30 kn, chain peak with the largest wave:
 | 0.5 m | 8.7 kN | 28.8 kN | 20.1 kN |
 
 Loads still rise steeply in bigger waves because the chain is close to straight and the anchor is modelled
-as fixed. Alain Fraysse remarks that wave-induced loads "could easily be 10 times" the wind-induced ones;
-owners with load cells report all-chain shock loads "sometimes exceeding 10× the average". A nylon snubber
+as fixed. Forum posts, not measurements we could check, put wave loads as high as 10 times
+the wind loads (attributed to Alain Fraysse) and all-chain shock loads above 10 times the average. A nylon snubber
 cuts the app's wave peaks by more than half (tested).
 
 ### Gust animation
@@ -255,16 +255,25 @@ fixed (in reality it drags once the load exceeds its holding). Treat wave peaks 
 - NREL MoorPy, `moorpy.Catenary.catenary` (Jonkman catenary with seabed contact): https://moorpy.readthedocs.io/
 - MoorDyn catenary documentation (origin of the routine): https://moordyn.readthedocs.io/en/latest/doxygen/html/_q_slines_8hpp.html
 - Certex, *Chain DIN 766A* datasheet: https://www.certex.dk/en_GB/download/productpage/39537
-- GS Products, DIN 766 Grade 30 galvanised chain: https://gsproducts.co.uk/8mm-galvanised-steel-short-link-chain, https://www.gsproducts.co.uk/12mm-galvanised-steel-short-link-chain/
+- GS Products, DIN 766 Grade 30 galvanised chain: https://www.gsproducts.co.uk/8mm-galvanised-steel-short-link-chain/, https://www.gsproducts.co.uk/12mm-galvanised-steel-short-link-chain/
 - SINTEF SIMA/RIFLEX, chain cross-section (DNV-OS-E302 EA formula): https://sima.sintef.no/docs/latest/riflex/sima/context/ChainCrossSection.html
 - ABS (2013), *Offshore Anchor Data for Preliminary Design of Anchors of Floating Offshore Wind Turbines*, Table 6.2: https://www.osti.gov/servlets/purl/1178273
-- OTC 7491 (1994), *Vertical Loads on Drag Embedment Anchors*: https://stewart-usa.com/wp-content/uploads/2018/10/OTC-7491-Vertical-Loads-on-Drag-Embedment-Anchors-1994.pdf
+- OTC 7491 (1994), *Vertical Loads on Drag Embedment Anchors* (archived copy): https://web.archive.org/web/20231130015846/https://stewart-usa.com/wp-content/uploads/2018/10/OTC-7491-Vertical-Loads-on-Drag-Embedment-Anchors-1994.pdf
 - The Sailing Foundation (1995), *Anchor Tests, Puget Sound* (D. Fryer): https://www.ussailing.org/wp-content/uploads/2018/04/anchor-study.pdf
 - Peter Smith, *Anchor rode catenary*: https://petersmith.net.nz/boat-anchors/catenary.php
 - Rocna Knowledge Base, *Scope vs catenary*: https://kb.rocna.com/kb/Scope_vs_catenary
-- WikiWaves, *Wave drift forces*: https://wikiwaves.org/Wave_Drift_Forces
+- WikiWaves, *Wave drift forces*: https://wikiwaves.org/index.php/Wave_Drift_Forces
 - SINTEF SIMA, wave modelling (DNV-RP-C205 Tp/√Hs range): https://sima.sintef.no/docs/5.0/simo/modelling/environment/waves.html
 - Practical Sailor, *Yawing and anchor holding*: https://www.practical-sailor.com/sails-rigging-deckgear/yawing-and-anchor-holding/
 - Practical Sailor, *The science of stern anchoring*: https://www.practical-sailor.com/sails-rigging-deckgear/the-science-of-stern-anchoring/
 - Practical Sailor, *Anchor testing and rode loads*: https://www.practical-sailor.com/sails-rigging-deckgear/anchor-testing-and-rode-loads/
 - Alain Fraysse, *Dynamic behaviour — yawing and swinging*: http://alain.fraysse.free.fr/sail/rode/dynam/yawswing.htm
+- Alain Fraysse, *Rode forces*: http://alain.fraysse.free.fr/sail/rode/forces/forces.htm
+- H. Max Irvine (1981), *Cable Structures*, MIT Press: https://openlibrary.org/works/OL4125586W
+- Robert Smith, ground tackle loads from *Anchors: Selection and Use*: https://www.plaisance-pratique.com/IMG/pdf/30-17-Smith.pdf
+- Mantus Marine, *Anchor sizing*, with the ABYC H-40 load table: https://www.mantusmarine.com/?p=2539
+- Samson, *Pro-Set 3-strand nylon*: https://www.samsonrope.com/mooring/pro-set-3
+- Marlow, *3-strand nylon 14 mm*: https://www.shopusa.marlowropes.com/en-us/3str-nylon-14mm-white-100mr-cc0075
+- Peter Smith, *Independent anchor performance testing*: https://petersmith.net.nz/boat-anchors/independent-performance-testing.php
+- Rocna Knowledge Base, *Independent testing* (West Marine 2006): https://kb.rocna.com/kb/Testing_data
+- Boating Magazine (2015), *Top anchors tested*: https://boatingmag.com/top-anchors-tested/
