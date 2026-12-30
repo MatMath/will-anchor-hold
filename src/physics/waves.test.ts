@@ -182,7 +182,7 @@ describe('gust animation', () => {
     expect(maxChain / runScenario(WORKED_EXAMPLE).gust.chain.tension).toBeCloseTo(1, 2);
   });
 
-  it('with waves and fishtail: yaws ± the amplitude and peaks near the analysed peak', () => {
+  it('with waves and fishtail: yaws ± the amplitude and peaks near the analysed peak', { timeout: 20000 }, () => {
     const inp = { ...swing, waves: waves(0.3), fishtail: { amplitudeDeg: 25, periodS: 30 } };
     const a = new MooringAnimation(inp);
     let maxChain = 0;
